@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Java 17 Web App</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #1c2430;
+            --muted: #5c6b7a;
+            --line: #d7dee6;
+            --accent: #0f6e56;
+            --card: #ffffff;
+            --page: #f4f7f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: "Segoe UI", sans-serif;
+            background: var(--page);
+            color: var(--ink);
+        }
+        main {
+            width: min(32rem, calc(100% - 2rem));
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        p { color: var(--muted); line-height: 1.5; }
+        h1 { margin: 0 0 0.4rem; font-size: 1.7rem; }
+        form { display: flex; gap: 0.6rem; margin-top: 1.4rem; }
+        input {
+            flex: 1;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.7rem 0.8rem;
+            font: inherit;
+        }
+        button {
+            border: 0;
+            border-radius: 8px;
+            padding: 0.7rem 1rem;
+            background: var(--accent);
+            color: white;
+            font: inherit;
+            cursor: pointer;
+        }
+        .greeting {
+            margin-top: 1.2rem;
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+            background: #e7f5f0;
+            color: var(--ink);
+        }
+        code {
+            font-family: Consolas, monospace;
+            font-size: 0.92em;
+        }
+        footer { margin-top: 1.4rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Java 17 Web App</h1>
+    <p>A small Spring Boot app. Type a name to get a greeting.</p>
+    <form method="get" action="/">
+        <label class="visually-hidden" for="name" style="position:absolute;left:-9999px;">Name</label>
+        <input id="name" name="name" type="text" maxlength="80" placeholder="Your name"
+               th:value="${name}">
+        <button type="submit">Greet</button>
+    </form>
+    <p class="greeting" th:if="${greeting}" th:text="${greeting}">Hello, Ada</p>
+    <footer>
+        <p>Compiled for Java 17. Running on Java <span th:text="${runtimeJava}">17</span>.</p>
+        <p>API: <code>GET /api/hello?name=Ada</code></p>
+    </footer>
+</main>
+</body>
+</html>
