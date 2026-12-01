@@ -1,0 +1,357 @@
+{
+  "communities": {
+    "0": [
+      "arraylist",
+      "atomicinteger",
+      "atomiclong",
+      "bytearrayoutputstream",
+      "com_sun_net_httpserver_httpserver",
+      "comparator",
+      "concurrenthashmap",
+      "executors",
+      "executorservice",
+      "files",
+      "headers",
+      "httprequest",
+      "inetsocketaddress",
+      "inputstream",
+      "instant",
+      "itemkind",
+      "java_net_http_httpclient",
+      "linkedhashmap",
+      "list",
+      "locale",
+      "map",
+      "objects",
+      "optional",
+      "outputstream",
+      "patch",
+      "path",
+      "priority",
+      "src_main_java_com_example_java17webapp_json_jsoncodec",
+      "src_main_java_com_example_java17webapp_model_boarditem",
+      "src_main_java_com_example_java17webapp_model_boarditem_boardstats",
+      "src_main_java_com_example_java17webapp_server_taskboardserver",
+      "src_main_java_com_example_java17webapp_store_boardstore",
+      "src_test_java_com_example_java17webapp_focusedapitests",
+      "src_test_java_com_example_java17webapp_focusedunittests",
+      "src_test_java_com_example_java17webapp_webapptest",
+      "standardcharsets",
+      "uri",
+      "urldecoder",
+      "urlencoder"
+    ],
+    "1": [
+      "src_main_java_com_example_java17webapp_model_boarditem_boarditem",
+      "src_main_java_com_example_java17webapp_model_boarditem_itemkind",
+      "src_main_java_com_example_java17webapp_model_boarditem_itemkind_note",
+      "src_main_java_com_example_java17webapp_model_boarditem_itemkind_task",
+      "src_main_java_com_example_java17webapp_model_boarditem_priority",
+      "src_main_java_com_example_java17webapp_model_boarditem_priority_high",
+      "src_main_java_com_example_java17webapp_model_boarditem_priority_low",
+      "src_main_java_com_example_java17webapp_model_boarditem_priority_medium",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_boardstore",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_clearcompleted",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_create",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_delete",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_list",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_matchesquery",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_sanitizetag",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_sanitizetext",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_seed",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_toggle",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_update",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_validatetitle",
+      "src_main_java_com_example_java17webapp_store_boardstore_patch",
+      "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests",
+      "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests_all",
+      "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests_enumsnormalizeandjsonrejectsmalformedinput",
+      "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests_equal",
+      "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests_find",
+      "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests_focusedunittests",
+      "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests_rejects",
+      "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests_storeacceptslimitsandrejectsinvalidfieldswithoutmutation",
+      "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests_storemutationspersistandinvalidupdatesleaveitemunchanged"
+    ],
+    "2": [
+      "com_sun_net_httpserver_httpexchange",
+      "src_main_java_com_example_java17webapp_model_boarditem_itemkind_fromstring",
+      "src_main_java_com_example_java17webapp_model_boarditem_priority_fromstring",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_asboolean",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_asstring",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_asstringorempty",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_handleclearcompleted",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_handlecreateitem",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_handledeleteitem",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_handlehealth",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_handleitems",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_handlelistitems",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_handleroot",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_handletoggleitem",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_handleupdateitem",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_loadindexhtml",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_parseid",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_parsequery",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_parsestatusfilter",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_readrequestbody",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_registerroutes",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_sendbytes",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_sendjson",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_sendmethodnotallowed",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_taskboardserver",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_stats",
+      "src_main_java_com_example_java17webapp_store_boardstore_boardstore_tags"
+    ],
+    "3": [
+      "functionalinterface",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_jsoncodec",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_jsoncodec_jsoncodec",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_jsoncodec_parseobject",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_jsoncodec_stringify",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_jsoncodec_tomap",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_jsoncodec_writestring",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_jsoncodec_writevalue",
+      "src_test_java_com_example_java17webapp_webapptest_checkedtest",
+      "src_test_java_com_example_java17webapp_webapptest_checkedtest_run",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_assertequals",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_assertthrowsillegalarg",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_asserttrue",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_main",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_run",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_send",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_testhomepageandhealthendpoint",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_testjsoncodecrejectsmalformedinput",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_testjsoncodecroundtripandescapes",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_testtaskandnotelifecycle",
+      "src_test_java_com_example_java17webapp_webapptest_webapptest_testvalidationanderrorhandling",
+      "suppresswarnings"
+    ],
+    "4": [
+      "java_net_http_httpresponse",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_port",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_start",
+      "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver_stop",
+      "src_main_java_com_example_java17webapp_webapplication_webapplication_main",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_boardsnapshot",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_contentispreservedandoversizedbodiesarerejected",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_count",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_equal",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_error",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_filtersandmutationsreflectpersistedstate",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_focusedapitests",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_invalidfieldtypesreturn400withoutchangingboard",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_invalidrequestsandroutesreturnerrorswithoutcreatingitems",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_item",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_items",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_json",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_oversizedboardsnapshot",
+      "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests_send"
+    ],
+    "5": [
+      "src_main_java_com_example_java17webapp_json_jsoncodec_jsoncodec_parsevalue",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_error",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_expect",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_parse",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_parser",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_peek",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_readarray",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_readboolean",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_readnull",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_readnumber",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_readobject",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_readstring",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_readvalue",
+      "src_main_java_com_example_java17webapp_json_jsoncodec_parser_skipwhitespace"
+    ],
+    "6": [
+      "changelog_health_version_reporting",
+      "changelog_java_25_bytecode_compatibility",
+      "changelog_java_25_migration",
+      "changelog_maven_standalone_test_integration",
+      "readme_health_endpoint",
+      "readme_item_mutation_endpoints",
+      "readme_items_endpoint",
+      "readme_task_notes_board",
+      "readme_webapptest",
+      "src_main_resources_static_index_api"
+    ],
+    "7": [
+      "ioexception",
+      "src_main_java_com_example_java17webapp_webapplication",
+      "src_main_java_com_example_java17webapp_webapplication_webapplication",
+      "src_main_java_com_example_java17webapp_webapplication_webapplication_resolveport",
+      "src_main_java_com_example_java17webapp_webapplication_webapplication_webapplication"
+    ],
+    "8": [
+      "java25_browser_spec",
+      "java25_browser_spec_test_expect",
+      "playwright_migration_config",
+      "playwright_migration_config_defineconfig",
+      "ref_playwright_test"
+    ],
+    "9": [
+      "src_main_resources_static_index_loaditems",
+      "src_main_resources_static_index_renderitems",
+      "src_main_resources_static_index_rendertags",
+      "src_main_resources_static_index_state"
+    ],
+    "10": [
+      "changelog_inline_empty_favicon"
+    ],
+    "11": [
+      "pkg_com_example_java17_webapp"
+    ],
+    "12": [
+      "readme_webapplication"
+    ],
+    "13": [
+      "src_main_resources_static_index_createpill"
+    ],
+    "14": [
+      "src_main_resources_static_index_formatTime"
+    ],
+    "15": [
+      "src_main_resources_static_index_showbanner"
+    ],
+    "16": [
+      "src_main_resources_static_index_updatestats"
+    ]
+  },
+  "cohesion": {
+    "0": 0.08771929824561403,
+    "1": 0.14838709677419354,
+    "2": 0.2222222222222222,
+    "3": 0.16996047430830039,
+    "4": 0.37894736842105264,
+    "5": 0.3904761904761905,
+    "6": 0.2,
+    "7": 0.4,
+    "8": 0.4,
+    "9": 0.5,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0
+  },
+  "gods": [
+    {
+      "id": "src_main_java_com_example_java17webapp_server_taskboardserver_taskboardserver",
+      "label": "TaskBoardServer",
+      "degree": 31
+    },
+    {
+      "id": "src_main_java_com_example_java17webapp_store_boardstore_boardstore",
+      "label": "BoardStore",
+      "degree": 27
+    },
+    {
+      "id": "src_main_java_com_example_java17webapp_model_boarditem_boarditem",
+      "label": "BoardItem",
+      "degree": 17
+    },
+    {
+      "id": "src_test_java_com_example_java17webapp_focusedapitests_focusedapitests",
+      "label": "FocusedApiTests",
+      "degree": 16
+    },
+    {
+      "id": "src_main_java_com_example_java17webapp_json_jsoncodec_parser",
+      "label": "Parser",
+      "degree": 14
+    },
+    {
+      "id": "src_test_java_com_example_java17webapp_webapptest_webapptest",
+      "label": "WebAppTest",
+      "degree": 14
+    },
+    {
+      "id": "src_main_java_com_example_java17webapp_json_jsoncodec_jsoncodec",
+      "label": "JsonCodec",
+      "degree": 13
+    },
+    {
+      "id": "src_main_java_com_example_java17webapp_model_boarditem_itemkind",
+      "label": "ItemKind",
+      "degree": 10
+    },
+    {
+      "id": "src_main_java_com_example_java17webapp_model_boarditem_priority",
+      "label": "Priority",
+      "degree": 10
+    },
+    {
+      "id": "src_test_java_com_example_java17webapp_focusedunittests_focusedunittests",
+      "label": "FocusedUnitTests",
+      "degree": 9
+    }
+  ],
+  "surprises": [
+    {
+      "source": "api",
+      "target": "Task & Notes Board",
+      "source_files": [
+        "src/main/resources/static/index.html",
+        "README.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "TaskBoardServer",
+      "target": "BoardStore",
+      "source_files": [
+        "src/main/java/com/example/java17webapp/server/TaskBoardServer.java",
+        "src/main/java/com/example/java17webapp/store/BoardStore.java"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "Health version reporting",
+      "target": "GET /api/health",
+      "source_files": [
+        "CHANGELOG.md",
+        "README.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "references",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "Maven standalone test integration",
+      "target": "WebAppTest",
+      "source_files": [
+        "CHANGELOG.md",
+        "README.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "BoardStore",
+      "target": "BoardItem",
+      "source_files": [
+        "src/main/java/com/example/java17webapp/store/BoardStore.java",
+        "src/main/java/com/example/java17webapp/model/BoardItem.java"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}
