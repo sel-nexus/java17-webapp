@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Pure Java 17 integration and unit test suite with zero external test dependencies.
+ * Pure Java 25 integration and unit test suite with zero external test dependencies.
  */
 public final class WebAppTest {
 
@@ -25,7 +25,7 @@ public final class WebAppTest {
         testHomePageAndHealthEndpoint();
         testTaskAndNoteLifecycle();
         testValidationAndErrorHandling();
-        System.out.println("All 5 pure Java 17 test suites passed.");
+        System.out.println("All 5 pure Java 25 test suites passed.");
     }
 
     private static void testJsonCodecRoundTripAndEscapes() {
@@ -66,7 +66,8 @@ public final class WebAppTest {
             assertEquals(200, health.statusCode(), "Health status");
             Map<String, Object> healthJson = JsonCodec.parseObject(health.body());
             assertEquals("ok", healthJson.get("status"), "Health ok");
-            assertEquals("17", healthJson.get("compiledFor"), "Compiled for 17");
+            assertEquals("25", healthJson.get("compiledFor"), "Compiled for 25");
+            assertEquals(Runtime.version().toString(), healthJson.get("javaVersion"), "Runtime version");
         } finally {
             server.stop(0);
         }
