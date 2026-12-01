@@ -13,19 +13,34 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Pure Java 17 integration and unit test suite with zero external test dependencies.
+ * Pure Java 25 integration and unit test suite with zero external test dependencies.
  */
 public final class WebAppTest {
 
     private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
     public static void main(String[] args) throws Exception {
-        testJsonCodecRoundTripAndEscapes();
-        testJsonCodecRejectsMalformedInput();
-        testHomePageAndHealthEndpoint();
-        testTaskAndNoteLifecycle();
-        testValidationAndErrorHandling();
-        System.out.println("All 5 pure Java 17 test suites passed.");
+        run("JSON escapes decode and values survive round trip", WebAppTest::testJsonCodecRoundTripAndEscapes);
+        run("Malformed JSON inputs are rejected", WebAppTest::testJsonCodecRejectsMalformedInput);
+        run("Home and index serve HTML, reject POST, and health reports runtime", WebAppTest::testHomePageAndHealthEndpoint);
+        run("Tasks and notes can be created, updated, filtered, cleared and deleted", WebAppTest::testTaskAndNoteLifecycle);
+        run("Invalid input, wrong methods and missing items return error statuses", WebAppTest::testValidationAndErrorHandling);
+        run("Store accepts limits and rejects invalid fields without mutation", FocusedUnitTests::storeAcceptsLimitsAndRejectsInvalidFieldsWithoutMutation);
+        run("Store mutations persist and invalid updates leave item unchanged", FocusedUnitTests::storeMutationsPersistAndInvalidUpdatesLeaveItemUnchanged);
+        run("Enums normalize and JSON rejects malformed input", FocusedUnitTests::enumsNormalizeAndJsonRejectsMalformedInput);
+        run("Invalid field types return 400 without changing board", FocusedApiTests::invalidFieldTypesReturn400WithoutChangingBoard);
+        run("Invalid requests and routes return errors without creating items", FocusedApiTests::invalidRequestsAndRoutesReturnErrorsWithoutCreatingItems);
+        run("Filters and mutations reflect persisted state", FocusedApiTests::filtersAndMutationsReflectPersistedState);
+        run("Content is preserved and oversized bodies are rejected (includes static source checks)", FocusedApiTests::contentIsPreservedAndOversizedBodiesAreRejected);
+        System.out.println("All 12 pure Java 25 test suites passed.");
+    }
+
+    @FunctionalInterface
+    private interface CheckedTest { void run() throws Exception; }
+
+    private static void run(String name, CheckedTest test) throws Exception {
+        test.run();
+        System.out.println("PASS: " + name);
     }
 
     private static void testJsonCodecRoundTripAndEscapes() {
@@ -62,11 +77,24 @@ public final class WebAppTest {
                     "Home Content-Type");
             assertTrue(home.body().contains("Task &amp; Notes Board"), "Home title");
 
+            HttpResponse<String> index = send("GET", base + "/index.html", null);
+            assertEquals(200, index.statusCode(), "Index status");
+            assertTrue(index.headers().firstValue("Content-Type").orElse("").contains("text/html"), "Index Content-Type");
+            assertEquals(home.body(), index.body(), "Index serves the same page as root");
+            for (String path : List.of("/", "/index.html")) {
+                HttpResponse<String> wrongMethod = send("POST", base + path, null);
+                assertEquals(405, wrongMethod.statusCode(), "POST " + path + " returns 405");
+                assertEquals("GET", wrongMethod.headers().firstValue("Allow").orElse(""), "POST " + path + " Allow header");
+                assertEquals("Method not allowed", JsonCodec.parseObject(wrongMethod.body()).get("error"),
+                        "POST " + path + " error body");
+            }
+
             HttpResponse<String> health = send("GET", base + "/api/health", null);
             assertEquals(200, health.statusCode(), "Health status");
             Map<String, Object> healthJson = JsonCodec.parseObject(health.body());
             assertEquals("ok", healthJson.get("status"), "Health ok");
-            assertEquals("17", healthJson.get("compiledFor"), "Compiled for 17");
+            assertEquals("25", healthJson.get("compiledFor"), "Compiled for 25");
+            assertEquals(Runtime.version().toString(), healthJson.get("javaVersion"), "Runtime version");
         } finally {
             server.stop(0);
         }
@@ -141,12 +169,16 @@ public final class WebAppTest {
 
             // Remaining note is still listed and can be deleted
             HttpResponse<String> remaining = send("GET", base + "/api/items", null);
+            assertEquals(200, remaining.statusCode(), "Remaining items status");
             List<Object> remainingItems = (List<Object>) JsonCodec.parseObject(remaining.body()).get("items");
             assertEquals(1, remainingItems.size(), "One note remains");
             long noteId = ((Number) ((Map<String, Object>) remainingItems.get(0)).get("id")).longValue();
 
             HttpResponse<String> deleted = send("DELETE", base + "/api/items/" + noteId, null);
             assertEquals(200, deleted.statusCode(), "Delete note status");
+            HttpResponse<String> afterDelete = send("GET", base + "/api/items", null);
+            assertEquals(200, afterDelete.statusCode(), "List after delete status");
+            assertEquals(0, ((List<?>) JsonCodec.parseObject(afterDelete.body()).get("items")).size(), "No items after delete");
         } finally {
             server.stop(0);
         }

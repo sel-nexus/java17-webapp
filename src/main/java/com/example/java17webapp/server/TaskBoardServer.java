@@ -29,7 +29,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Pure JDK 17 HTTP server exposing the interactive Task &amp; Notes Board UI and JSON REST API.
+ * Pure JDK 25 HTTP server exposing the interactive Task &amp; Notes Board UI and JSON REST API.
  */
 public final class TaskBoardServer {
 
@@ -108,7 +108,7 @@ public final class TaskBoardServer {
             Map<String, Object> payload = new LinkedHashMap<>();
             payload.put("status", "ok");
             payload.put("javaVersion", Runtime.version().toString());
-            payload.put("compiledFor", "17");
+            payload.put("compiledFor", "25");
             sendJson(exchange, 200, payload);
         }
     }

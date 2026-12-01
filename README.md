@@ -1,13 +1,13 @@
 # java17-webapp
 
-Small interactive **Task & Notes Board** web application built using **only Java 17** (`com.sun.net.httpserver.HttpServer`, `java.net.http.HttpClient`, records, switch expressions, and zero external runtime or test dependencies).
+Small interactive **Task & Notes Board** web application built using **only Java 25** (`com.sun.net.httpserver.HttpServer`, `java.net.http.HttpClient`, records, switch expressions, and zero external runtime or test dependencies).
 
 ## Run
 
-### Option 1: Using `javac` and `java` directly (JDK 17+)
+### Option 1: Using `javac` and `java` directly (JDK 25)
 
 ```bash
-javac --release 17 -d out/main $(find src/main/java -name "*.java")
+javac --release 25 -d out/main $(find src/main/java -name "*.java")
 cp -r src/main/resources/* out/main/
 java -cp out/main com.example.java17webapp.WebApplication
 ```
@@ -16,7 +16,7 @@ On Windows PowerShell:
 
 ```powershell
 $sources = Get-ChildItem -Path src/main/java -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-javac --release 17 -d out/main $sources
+javac --release 25 -d out/main $sources
 Copy-Item -Path src/main/resources/* -Destination out/main -Recurse -Force
 java -cp out/main com.example.java17webapp.WebApplication
 ```
@@ -41,12 +41,25 @@ Open http://localhost:8080 (or pass a custom port as the first argument or `PORT
 - `DELETE /api/items/{id}` — Delete an item.
 - `DELETE /api/items/completed` — Remove all completed tasks.
 
-## Run Tests (Pure Java 17)
+## Run Tests (Pure Java 25)
+
+Set `JAVA_HOME` and `PATH` to a JDK 25 installation for both Maven and direct commands; confirm with `java -version`, `javac -version`, and `mvn -version`. The resulting class files require a Java 25 or later runtime; they cannot run on Java 17. Existing package names and the `java17-webapp` artifact name are retained for compatibility.
+
+`mvn test` and `mvn package` execute the dependency-free `WebAppTest` runner in the test phase; a failed assertion fails the Maven build. The runner prints each completed suite. Maven downloads its build plugins as needed. Alternatively, run the same runner directly on Unix-like systems:
+
+```bash
+mkdir -p out/test
+javac --release 25 -d out/test $(find src/main/java src/test/java -name "*.java")
+cp -r src/main/resources/* out/test/
+java -ea -cp out/test com.example.java17webapp.WebAppTest
+```
+
+On Windows PowerShell:
 
 ```powershell
 $mainSources = Get-ChildItem -Path src/main/java -Recurse -Filter *.java | ForEach-Object { $_.FullName }
 $testSources = Get-ChildItem -Path src/test/java -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-javac --release 17 -d out/test $mainSources $testSources
+javac --release 25 -d out/test $mainSources $testSources
 Copy-Item -Path src/main/resources/* -Destination out/test -Recurse -Force
 java -ea -cp out/test com.example.java17webapp.WebAppTest
 ```
