@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Java 17 Task &amp; Notes Board</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f3f6f5;
+            --surface: #ffffff;
+            --surface-alt: #f8faf9;
+            --ink: #17212b;
+            --muted: #5a6978;
+            --line: #d6e0dc;
+            --accent: #0f6e56;
+            --accent-hover: #0b5845;
+            --accent-soft: #e4f3ee;
+            --danger: #b42318;
+            --danger-soft: #fef3f2;
+            --high-bg: #fee4e2;
+            --high-ink: #b42318;
+            --med-bg: #fef0c7;
+            --med-ink: #93370d;
+            --low-bg: #e0f2fe;
+            --low-ink: #026aa2;
+            --note-bg: #eef2ff;
+            --note-ink: #3538cd;
+            --shadow: 0 8px 24px rgba(17, 34, 30, 0.06);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.45;
+        }
+
+        .container {
+            width: min(56rem, calc(100% - 2rem));
+            margin: 2rem auto 3rem;
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .title-group h1 {
+            margin: 0;
+            font-size: 1.65rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            margin: 0.2rem 0 0;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .runtime-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.84rem;
+            font-weight: 600;
+            border: 1px solid #bfe3d7;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .stat-value {
+            margin-top: 0.2rem;
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 1.15rem;
+            box-shadow: var(--shadow);
+        }
+
+        .composer {
+            display: grid;
+            gap: 0.85rem;
+        }
+
+        .composer-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            align-items: center;
+        }
+
+        .segmented {
+            display: inline-flex;
+            background: var(--surface-alt);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 0.2rem;
+        }
+
+        .segmented button {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            padding: 0.4rem 0.85rem;
+            border-radius: 7px;
+            font: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .segmented button.active {
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        input, select, textarea {
+            font: inherit;
+            color: var(--ink);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.58rem 0.75rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #96d1c0;
+            border-color: var(--accent);
+        }
+
+        .grow { flex: 1 1 14rem; }
+
+        textarea {
+            width: 100%;
+            resize: vertical;
+            min-height: 3.4rem;
+        }
+
+        .composer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 0.55rem 0.95rem;
+            font: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .btn-ghost {
+            background: var(--surface-alt);
+            color: var(--ink);
+            border-color: var(--line);
+        }
+
+        .btn-ghost:hover { background: #ebf0ee; }
+
+        .btn-danger {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: #fecdca;
+        }
+
+        .btn-danger:hover { background: #fee4e2; }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .toolbar {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .tab {
+            border: 1px solid var(--line);
+            background: var(--surface-alt);
+            color: var(--muted);
+            padding: 0.42rem 0.8rem;
+            border-radius: 999px;
+            font: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex: 1 1 15rem;
+            justify-content: flex-end;
+        }
+
+        .search-box input {
+            width: min(19rem, 100%);
+        }
+
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .tag-chip {
+            border: 1px solid var(--line);
+            background: var(--surface-alt);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 0.22rem 0.65rem;
+            font: inherit;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .tag-chip.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .items-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            gap: 0.65rem;
+        }
+
+        .card.completed {
+            background: var(--surface-alt);
+            opacity: 0.85;
+        }
+
+        .card-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .check-btn {
+            margin-top: 0.15rem;
+            width: 22px;
+            height: 22px;
+            flex: 0 0 22px;
+            border-radius: 6px;
+            border: 2px solid var(--accent);
+            background: #ffffff;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .check-btn.checked {
+            background: var(--accent);
+        }
+
+        .note-icon {
+            margin-top: 0.15rem;
+            width: 22px;
+            height: 22px;
+            flex: 0 0 22px;
+            border-radius: 6px;
+            background: var(--note-bg);
+            color: var(--note-ink);
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .card-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .card.completed .card-title {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.14rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 600;
+        }
+
+        .pill-task { background: var(--accent-soft); color: var(--accent); }
+        .pill-note { background: var(--note-bg); color: var(--note-ink); }
+        .pill-HIGH { background: var(--high-bg); color: var(--high-ink); }
+        .pill-MEDIUM { background: var(--med-bg); color: var(--med-ink); }
+        .pill-LOW { background: var(--low-bg); color: var(--low-ink); }
+        .pill-tag {
+            background: #eef2f1;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            cursor: pointer;
+        }
+
+        .card-body {
+            margin: 0.35rem 0 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-left: 1.9rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .btn-sm {
+            padding: 0.3rem 0.65rem;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+
+        .edit-form {
+            display: grid;
+            gap: 0.6rem;
+            padding-top: 0.25rem;
+        }
+
+        .edit-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.2rem 1rem;
+            color: var(--muted);
+        }
+
+        .banner {
+            display: none;
+            padding: 0.7rem 0.95rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .banner.show { display: block; }
+        .banner.error { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecdca; }
+        .banner.info { background: var(--accent-soft); color: var(--accent); border: 1px solid #bfe3d7; }
+
+        @media (max-width: 680px) {
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .card-footer { padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+<main class="container">
+    <header class="header">
+        <div class="title-group">
+            <h1>Task &amp; Notes Board</h1>
+            <p class="subtitle">Interactive web app powered exclusively by JDK 17 standard libraries</p>
+        </div>
+        <div class="runtime-badge" id="runtimeBadge">
+            <span class="dot"></span>
+            <span>Java 17 HttpServer</span>
+        </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Board summary">
+        <div class="stat-card">
+            <div class="stat-label">Open Tasks</div>
+            <div class="stat-value" id="statOpen">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Completed</div>
+            <div class="stat-value" id="statDone">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Notes</div>
+            <div class="stat-value" id="statNotes">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Items</div>
+            <div class="stat-value" id="statTotal">0</div>
+        </div>
+    </section>
+
+    <div id="banner" class="banner" role="status" aria-live="polite"></div>
+
+    <section class="panel" aria-label="Create item">
+        <form id="composerForm" class="composer">
+            <div class="composer-top">
+                <div class="segmented" role="group" aria-label="Item type">
+                    <button type="button" class="active" data-kind="TASK">Task</button>
+                    <button type="button" data-kind="NOTE">Note</button>
+                </div>
+                <input id="titleInput" class="grow" type="text" maxlength="120" required
+                       placeholder="What needs to be done?">
+                <select id="prioritySelect" aria-label="Priority">
+                    <option value="HIGH">High priority</option>
+                    <option value="MEDIUM" selected>Medium priority</option>
+                    <option value="LOW">Low priority</option>
+                </select>
+                <input id="tagInput" type="text" maxlength="32" placeholder="Tag (e.g. backend)" style="width:10rem;">
+            </div>
+            <textarea id="bodyInput" maxlength="1000" placeholder="Optional details or notes..."></textarea>
+            <div class="composer-actions">
+                <span class="hint">Shortcuts: <code>/</code> search, <code>Ctrl+Enter</code> submit</span>
+                <button type="submit" class="btn btn-primary" id="submitBtn">Add Task</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel toolbar" aria-label="Filter items">
+        <div class="toolbar-row">
+            <div class="tabs" role="tablist" aria-label="Filter view">
+                <button type="button" class="tab active" data-filter="all">All</button>
+                <button type="button" class="tab" data-filter="open">Open Tasks</button>
+                <button type="button" class="tab" data-filter="done">Completed</button>
+                <button type="button" class="tab" data-filter="notes">Notes</button>
+            </div>
+            <div class="search-box">
+                <input id="searchInput" type="search" placeholder="Search title, notes, or tag...">
+                <button type="button" id="clearCompletedBtn" class="btn btn-ghost btn-sm" disabled>
+                    Clear Completed
+                </button>
+            </div>
+        </div>
+        <div class="tags-row" id="tagsRow" aria-label="Filter by tag"></div>
+    </section>
+
+    <section class="items-list" id="itemsList" aria-label="Board items"></section>
+</main>
+
+<script>
+    const state = {
+        kind: "TASK",
+        filter: "all",
+        tag: "",
+        query: "",
+        items: [],
+        tags: [],
+        editingId: null
+    };
+
+    const el = {
+        runtimeBadge: document.getElementById("runtimeBadge"),
+        statOpen: document.getElementById("statOpen"),
+        statDone: document.getElementById("statDone"),
+        statNotes: document.getElementById("statNotes"),
+        statTotal: document.getElementById("statTotal"),
+        banner: document.getElementById("banner"),
+        composerForm: document.getElementById("composerForm"),
+        kindButtons: document.querySelectorAll(".segmented button"),
+        titleInput: document.getElementById("titleInput"),
+        prioritySelect: document.getElementById("prioritySelect"),
+        tagInput: document.getElementById("tagInput"),
+        bodyInput: document.getElementById("bodyInput"),
+        submitBtn: document.getElementById("submitBtn"),
+        filterTabs: document.querySelectorAll(".tab"),
+        searchInput: document.getElementById("searchInput"),
+        clearCompletedBtn: document.getElementById("clearCompletedBtn"),
+        tagsRow: document.getElementById("tagsRow"),
+        itemsList: document.getElementById("itemsList")
+    };
+
+    let bannerTimer = null;
+    let searchTimer = null;
+
+    function showBanner(message, type = "info") {
+        clearTimeout(bannerTimer);
+        el.banner.textContent = message;
+        el.banner.className = `banner show ${type}`;
+        bannerTimer = setTimeout(() => {
+            el.banner.className = "banner";
+        }, 3200);
+    }
+
+    async function api(url, options = {}) {
+        const response = await fetch(url, {
+            headers: { "Content-Type": "application/json" },
+            ...options
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || `Request failed (${response.status})`);
+        }
+        return data;
+    }
+
+    function updateStats(stats) {
+        el.statOpen.textContent = stats.openTasks;
+        el.statDone.textContent = stats.completedTasks;
+        el.statNotes.textContent = stats.notes;
+        el.statTotal.textContent = stats.total;
+        el.clearCompletedBtn.disabled = stats.completedTasks === 0;
+    }
+
+    function renderTags() {
+        el.tagsRow.replaceChildren();
+        if (state.tags.length === 0) {
+            return;
+        }
+        const label = document.createElement("span");
+        label.className = "hint";
+        label.textContent = "Tags:";
+        el.tagsRow.appendChild(label);
+
+        for (const tag of state.tags) {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "tag-chip" + (state.tag.toLowerCase() === tag.toLowerCase() ? " active" : "");
+            chip.textContent = "#" + tag;
+            chip.addEventListener("click", () => {
+                state.tag = state.tag.toLowerCase() === tag.toLowerCase() ? "" : tag;
+                loadItems();
+            });
+            el.tagsRow.appendChild(chip);
+        }
+    }
+
+    function formatTime(iso) {
+        const date = new Date(iso);
+        if (Number.isNaN(date.getTime())) {
+            return "";
+        }
+        return date.toLocaleString([], {
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    function createPill(text, className) {
+        const span = document.createElement("span");
+        span.className = `pill ${className}`;
+        span.textContent = text;
+        return span;
+    }
+
+    function renderItems() {
+        el.itemsList.replaceChildren();
+        if (state.items.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "panel empty-state";
+            empty.textContent = "No matching tasks or notes. Add one above or clear your filters.";
+            el.itemsList.appendChild(empty);
+            return;
+        }
+
+        for (const item of state.items) {
+            const card = document.createElement("article");
+            card.className = "card" + (item.completed ? " completed" : "");
+
+            if (state.editingId === item.id) {
+                card.appendChild(buildEditForm(item));
+            } else {
+                card.appendChild(buildCardView(item));
+            }
+            el.itemsList.appendChild(card);
+        }
+    }
+
+    function buildCardView(item) {
+        const frag = document.createDocumentFragment();
+
+        const main = document.createElement("div");
+        main.className = "card-main";
+
+        if (item.kind === "TASK") {
+            const checkBtn = document.createElement("button");
+            checkBtn.type = "button";
+            checkBtn.className = "check-btn" + (item.completed ? " checked" : "");
+            checkBtn.setAttribute("aria-label", item.completed ? "Mark as open" : "Mark as completed");
+            checkBtn.textContent = item.completed ? "\u2713" : "";
+            checkBtn.addEventListener("click", () => toggleItem(item.id));
+            main.appendChild(checkBtn);
+        } else {
+            const badge = document.createElement("div");
+            badge.className = "note-icon";
+            badge.textContent = "N";
+            badge.title = "Note";
+            main.appendChild(badge);
+        }
+
+        const content = document.createElement("div");
+        content.className = "card-content";
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "card-title-row";
+
+        const title = document.createElement("h2");
+        title.className = "card-title";
+        title.textContent = item.title;
+        titleRow.appendChild(title);
+
+        titleRow.appendChild(createPill(
+            item.kind === "TASK" ? "Task" : "Note",
+            item.kind === "TASK" ? "pill-task" : "pill-note"
+        ));
+        titleRow.appendChild(createPill(item.priority, `pill-${item.priority}`));
+
+        if (item.tag) {
+            const tagBtn = document.createElement("button");
+            tagBtn.type = "button";
+            tagBtn.className = "pill pill-tag";
+            tagBtn.textContent = "#" + item.tag;
+            tagBtn.addEventListener("click", () => {
+                state.tag = item.tag;
+                loadItems();
+            });
+            titleRow.appendChild(tagBtn);
+        }
+
+        content.appendChild(titleRow);
+
+        if (item.body) {
+            const body = document.createElement("p");
+            body.className = "card-body";
+            body.textContent = item.body;
+            content.appendChild(body);
+        }
+
+        main.appendChild(content);
+        frag.appendChild(main);
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const time = document.createElement("span");
+        time.textContent = "Updated " + formatTime(item.updatedAt);
+        footer.appendChild(time);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-ghost btn-sm";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => {
+            state.editingId = item.id;
+            renderItems();
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "btn btn-danger btn-sm";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => deleteItem(item.id));
+
+        actions.append(editBtn, deleteBtn);
+        footer.appendChild(actions);
+        frag.appendChild(footer);
+
+        return frag;
+    }
+
+    function buildEditForm(item) {
+        const form = document.createElement("form");
+        form.className = "edit-form";
+
+        const row1 = document.createElement("div");
+        row1.className = "edit-row";
+
+        const titleInput = document.createElement("input");
+        titleInput.type = "text";
+        titleInput.required = true;
+        titleInput.maxLength = 120;
+        titleInput.value = item.title;
+        titleInput.className = "grow";
+
+        const kindSelect = document.createElement("select");
+        for (const k of ["TASK", "NOTE"]) {
+            const opt = document.createElement("option");
+            opt.value = k;
+            opt.textContent = k === "TASK" ? "Task" : "Note";
+            opt.selected = item.kind === k;
+            kindSelect.appendChild(opt);
+        }
+
+        const prioritySelect = document.createElement("select");
+        for (const p of ["HIGH", "MEDIUM", "LOW"]) {
+            const opt = document.createElement("option");
+            opt.value = p;
+            opt.textContent = p;
+            opt.selected = item.priority === p;
+            prioritySelect.appendChild(opt);
+        }
+
+        const tagInput = document.createElement("input");
+        tagInput.type = "text";
+        tagInput.maxLength = 32;
+        tagInput.value = item.tag;
+        tagInput.placeholder = "Tag";
+        tagInput.style.width = "9rem";
+
+        row1.append(titleInput, kindSelect, prioritySelect, tagInput);
+
+        const bodyInput = document.createElement("textarea");
+        bodyInput.maxLength = 1000;
+        bodyInput.value = item.body;
+        bodyInput.placeholder = "Details...";
+
+        const row2 = document.createElement("div");
+        row2.className = "card-actions";
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "submit";
+        saveBtn.className = "btn btn-primary btn-sm";
+        saveBtn.textContent = "Save";
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "btn btn-ghost btn-sm";
+        cancelBtn.textContent = "Cancel";
+        cancelBtn.addEventListener("click", () => {
+            state.editingId = null;
+            renderItems();
+        });
+
+        row2.append(saveBtn, cancelBtn);
+        form.append(row1, bodyInput, row2);
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                await api(`/api/items/${item.id}`, {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        kind: kindSelect.value,
+                        title: titleInput.value,
+                        priority: prioritySelect.value,
+                        tag: tagInput.value,
+                        body: bodyInput.value
+                    })
+                });
+                state.editingId = null;
+                showBanner("Saved changes.");
+                await loadItems();
+            } catch (err) {
+                showBanner(err.message, "error");
+            }
+        });
+
+        return form;
+    }
+
+    async function loadHealth() {
+        try {
+            const data = await api("/api/health");
+            el.runtimeBadge.lastElementChild.textContent = `Java ${data.javaVersion} · HttpServer`;
+        } catch {
+            // Keep default label if health check fails transiently
+        }
+    }
+
+    async function loadItems() {
+        const params = new URLSearchParams();
+        if (state.filter === "open") {
+            params.set("kind", "TASK");
+            params.set("status", "open");
+        } else if (state.filter === "done") {
+            params.set("kind", "TASK");
+            params.set("status", "done");
+        } else if (state.filter === "notes") {
+            params.set("kind", "NOTE");
+        }
+        if (state.query.trim()) {
+            params.set("q", state.query.trim());
+        }
+        if (state.tag) {
+            params.set("tag", state.tag);
+        }
+
+        const qs = params.toString();
+        const url = qs ? `/api/items?${qs}` : "/api/items";
+        try {
+            const data = await api(url);
+            state.items = data.items;
+            state.tags = data.tags;
+            updateStats(data.stats);
+            renderTags();
+            renderItems();
+        } catch (err) {
+            showBanner(err.message, "error");
+        }
+    }
+
+    async function toggleItem(id) {
+        try {
+            await api(`/api/items/${id}/toggle`, { method: "POST", body: "{}" });
+            await loadItems();
+        } catch (err) {
+            showBanner(err.message, "error");
+        }
+    }
+
+    async function deleteItem(id) {
+        try {
+            await api(`/api/items/${id}`, { method: "DELETE" });
+            showBanner("Item deleted.");
+            await loadItems();
+        } catch (err) {
+            showBanner(err.message, "error");
+        }
+    }
+
+    el.kindButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            state.kind = btn.dataset.kind;
+            el.kindButtons.forEach((b) => b.classList.toggle("active", b === btn));
+            el.titleInput.placeholder = state.kind === "TASK"
+                ? "What needs to be done?"
+                : "Note title...";
+            el.submitBtn.textContent = state.kind === "TASK" ? "Add Task" : "Add Note";
+        });
+    });
+
+    el.composerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+            await api("/api/items", {
+                method: "POST",
+                body: JSON.stringify({
+                    kind: state.kind,
+                    title: el.titleInput.value,
+                    body: el.bodyInput.value,
+                    priority: el.prioritySelect.value,
+                    tag: el.tagInput.value
+                })
+            });
+            el.titleInput.value = "";
+            el.bodyInput.value = "";
+            el.tagInput.value = "";
+            showBanner(state.kind === "TASK" ? "Task added." : "Note added.");
+            await loadItems();
+            el.titleInput.focus();
+        } catch (err) {
+            showBanner(err.message, "error");
+        }
+    });
+
+    el.bodyInput.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            el.composerForm.requestSubmit();
+        }
+    });
+
+    el.filterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            state.filter = tab.dataset.filter;
+            el.filterTabs.forEach((t) => t.classList.toggle("active", t === tab));
+            loadItems();
+        });
+    });
+
+    el.searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            state.query = el.searchInput.value;
+            loadItems();
+        }, 120);
+    });
+
+    el.clearCompletedBtn.addEventListener("click", async () => {
+        try {
+            const res = await api("/api/items/completed", { method: "DELETE" });
+            showBanner(`Cleared ${res.removed} completed task${res.removed === 1 ? "" : "s"}.`);
+            await loadItems();
+        } catch (err) {
+            showBanner(err.message, "error");
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        const activeTag = document.activeElement?.tagName;
+        if (e.key === "/" && activeTag !== "INPUT" && activeTag !== "TEXTAREA" && activeTag !== "SELECT") {
+            e.preventDefault();
+            el.searchInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === el.searchInput && el.searchInput.value) {
+            el.searchInput.value = "";
+            state.query = "";
+            loadItems();
+        }
+    });
+
+    loadHealth();
+    loadItems();
+</script>
+</body>
+</html>
