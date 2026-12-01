@@ -45,7 +45,7 @@ Open http://localhost:8080 (or pass a custom port as the first argument or `PORT
 
 Set `JAVA_HOME` and `PATH` to a JDK 25 installation for both Maven and direct commands; confirm with `java -version`, `javac -version`, and `mvn -version`. The resulting class files require a Java 25 or later runtime; they cannot run on Java 17. Existing package names and the `java17-webapp` artifact name are retained for compatibility.
 
-The standalone tests below must be run separately: `mvn package` compiles them but does not execute the `WebAppTest` main method. On Unix-like systems:
+`mvn test` and `mvn package` execute the dependency-free `WebAppTest` runner in the test phase; a failed assertion fails the Maven build. The runner prints each completed suite. Maven downloads its build plugins as needed. Alternatively, run the same runner directly on Unix-like systems:
 
 ```bash
 mkdir -p out/test
